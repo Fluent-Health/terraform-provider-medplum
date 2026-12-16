@@ -1,19 +1,64 @@
-version: 2
-updates:
-  - package-ecosystem: gomod
-    directory: "/"
-    schedule:
-      interval: monthly
-    open-pull-requests-limit: 1
-
-  - package-ecosystem: gomod
-    directory: "/tools"
-    schedule:
-      interval: monthly
-    open-pull-requests-limit: 1
-
-  - package-ecosystem: github-actions
-    directory: "/"
-    schedule:
-      interval: monthly
-    open-pull-requests-limit: 1
+# Managed by github/ in the infra repo (var.repos, `dependabot`). Edits here are overwritten.
+"updates":
+- "cooldown":
+    "default-days": 3
+  "directories":
+  - "/"
+  "groups":
+    "minor-and-patch":
+      "applies-to": "version-updates"
+      "patterns":
+      - "*"
+      "update-types":
+      - "minor"
+      - "patch"
+    "security":
+      "applies-to": "security-updates"
+      "patterns":
+      - "*"
+      "update-types":
+      - "minor"
+      - "patch"
+  "ignore":
+  - "dependency-name": "*"
+    "update-types":
+    - "version-update:semver-major"
+  "open-pull-requests-limit": 5
+  "package-ecosystem": "github-actions"
+  "schedule":
+    "day": "monday"
+    "interval": "weekly"
+    "time": "07:00"
+    "timezone": "Asia/Kolkata"
+- "cooldown":
+    "default-days": 3
+  "directories":
+  - "/"
+  - "/tools"
+  "groups":
+    "minor-and-patch":
+      "applies-to": "version-updates"
+      "patterns":
+      - "*"
+      "update-types":
+      - "minor"
+      - "patch"
+    "security":
+      "applies-to": "security-updates"
+      "patterns":
+      - "*"
+      "update-types":
+      - "minor"
+      - "patch"
+  "ignore":
+  - "dependency-name": "*"
+    "update-types":
+    - "version-update:semver-major"
+  "open-pull-requests-limit": 5
+  "package-ecosystem": "gomod"
+  "schedule":
+    "day": "monday"
+    "interval": "weekly"
+    "time": "07:00"
+    "timezone": "Asia/Kolkata"
+"version": 2
